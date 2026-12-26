@@ -751,14 +751,14 @@ export default class StyleManagerPlugin extends Plugin {
 						};
 					}
 				).SettingsSearch;
-				settingsSearch.removeTabResources('obsidian-style-manager');
+				settingsSearch.removeTabResources(this.manifest.id);
 
 				for (const parsedCSSSetting of this.settingsList) {
 					settingsSearch.addResources(
 						...parsedCSSSetting.settings.map((x) => {
 							const settingsSearchResource: SettingsSeachResource = {
-								tab: 'obsidian-style-manager',
-								name: 'Style Manager',
+								tab: this.manifest.id,
+								name: this.manifest.name,
 								text: getTitle(x) ?? '',
 								desc: getDescription(x) ?? '',
 							};
@@ -793,7 +793,7 @@ export default class StyleManagerPlugin extends Plugin {
 			plugins: { plugins: Record<string, { loaded: boolean }> };
 		};
 		if (internalApp.plugins.plugins['settings-search']?.loaded) {
-			window.SettingsSearch.removeTabResources('obsidian-style-manager');
+			window.SettingsSearch.removeTabResources(this.manifest.id);
 		}
 	}
 
@@ -817,7 +817,7 @@ export default class StyleManagerPlugin extends Plugin {
 		this.commandList.push(
 			this.addCommand({
 				id: `class-toggle-${section.id}-${setting.id}`,
-				name: `Toggle ${setting.title}`,
+				name: `Toggle ${getTitle(setting)}`,
 				callback: () => {
 					const value = !(this.settingsService.getSetting(
 						section.id,

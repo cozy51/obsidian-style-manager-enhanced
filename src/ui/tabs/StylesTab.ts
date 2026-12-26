@@ -4,6 +4,7 @@ import { PreferencesKeys } from '../../constants';
 import StyleManagerPlugin from '../../main';
 import { CSSSetting, ParsedCSSSettings } from '../../types';
 import { ParseLogList } from '../../types';
+import { getSectionName } from '../../utils/CommonUtils';
 import { Logger } from '../../utils/Logger';
 import {
 	HeadingField,
@@ -168,7 +169,7 @@ export class StylesTab {
 				{
 					id: s.id,
 					type: 'heading',
-					title: s.name,
+					title: getSectionName(s),
 					level: 0,
 					collapsed: s.collapsed,
 					sourceType: s.sourceType,
@@ -188,7 +189,7 @@ export class StylesTab {
 					containerEl: this.settingsContainerEl,
 					isView: this.deps.isView,
 					sectionId: s.id,
-					sectionName: s.name,
+					sectionName: getSectionName(s),
 					settings: options,
 					settingsService: plugin.settingsService,
 				});

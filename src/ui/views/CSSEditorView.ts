@@ -4,7 +4,7 @@ import StyleManagerPlugin from '../../main';
 import { CSSEditor } from '../components/CSSEditor';
 import { ConfirmModal } from '../modals/ConfirmModal';
 
-export const cssEditorViewType = 'style-manager-css-editor-view';
+export const cssEditorViewType = 'style-manager-enhanced-css-editor-view';
 
 export interface CSSEditorViewState {
 	source: { type: string; id: string; readOnly?: boolean };

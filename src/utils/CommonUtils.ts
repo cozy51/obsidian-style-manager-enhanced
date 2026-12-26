@@ -43,6 +43,29 @@ export function getDescription<T extends Meta>(config: T): string | undefined {
 	return config.description;
 }
 
+/** Section name of an @settings block in the display language. */
+export function getSectionName(
+	section: { name: string } | undefined
+): string | undefined {
+	return section && (localized(section, 'name') ?? section.name);
+}
+
+/** Label of a select option in the display language. */
+export function getOptionLabel(option: { label: string }): string {
+	return localized(option, 'label') ?? option.label;
+}
+
+/** Text to match a search against: the displayed text and the English one. */
+export function withOriginal(displayed: string, original: string): string {
+	return displayed && original && displayed !== original
+		? `${displayed} ${original}`
+		: displayed;
+}
+
+function localized(target: object, field: string): string | undefined {
+	return (target as Record<string, string | undefined>)[`${field}.${lang}`];
+}
+
 export function sanitizeText(str: string): string {
 	if (str === '') {
 		return `""`;
@@ -84,6 +107,8 @@ export function formatPresetDate(
 	format: string = 'MMM. DD, YYYY'
 ): string {
 	const moment = window.moment;
+	// The stored default stays as it is; only its Japanese rendering differs.
+	if (lang === 'ja' && format === 'MMM. DD, YYYY') format = 'YYYY年M月D日';
 	return moment(timestamp).format(format);
 }
 

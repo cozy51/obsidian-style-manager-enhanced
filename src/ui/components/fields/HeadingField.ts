@@ -32,7 +32,12 @@ import { VariableThemedColorField } from './VariableThemedColorField';
 
 import { SettingsService } from '../../../application/SettingsService';
 import { CSSSetting, Heading } from '../../../types';
-import { getDescription, getTitle } from '../../../utils/CommonUtils';
+import {
+	getDescription,
+	getSectionName,
+	getTitle,
+} from '../../../utils/CommonUtils';
+import { translateWord } from '../../../i18n';
 import { CSSEditorModal } from '../../modals/CSSEditorModal';
 import { SectionStyleModal } from '../../modals/SectionStyleModal';
 import { AbstractSettingComponent } from '../base/AbstractSettingComponent';
@@ -288,7 +293,7 @@ export class HeadingField extends AbstractSettingComponent {
 
 			const sourceBadge = rightBadgesContainer.createSpan({
 				cls: `style-manager-badge-primary source-type mode-${type.toLowerCase()}`,
-				text: badgeText,
+				text: translateWord(badgeText),
 			});
 			setTooltip(sourceBadge, tooltipText);
 
@@ -323,7 +328,7 @@ export class HeadingField extends AbstractSettingComponent {
 
 			const duplicateNames = this.settingsService.plugin.settingsList
 				.filter((s) => s.id === this.setting.id)
-				.map((s) => s.name);
+				.map((s) => getSectionName(s));
 
 			const warningMessage = `Duplicate @setting ID detected:\n${duplicateNames.join('\n')}`;
 			setTooltip(dupBadge, warningMessage);

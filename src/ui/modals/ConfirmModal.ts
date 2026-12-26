@@ -2,6 +2,7 @@ import { App, Modal, Setting } from 'obsidian';
 import type StyleManagerPlugin from '../../main';
 import { StorageKeys } from '../../constants';
 import type { CSSSetting } from '../../types';
+import { getOptionLabel, getTitle } from '../../utils/CommonUtils';
 
 const FONT_DISPLAY_NAMES: Record<string, string> = {
 	[StorageKeys.FONT_INTERFACE]: 'Interface font',
@@ -162,7 +163,7 @@ export class ConfirmModal extends Modal {
 											plugins?: Record<string, StyleManagerPlugin>;
 										};
 									};
-									const p = this.plugin || appWithPlugins.plugins?.plugins?.['obsidian-style-manager'];
+									const p = this.plugin || appWithPlugins.plugins?.plugins?.['style-manager-enhanced'];
 									if (p && p.settingsList) {
 										for (const section of p.settingsList) {
 											const st = section.settings?.find((s) => s.id === settingId);
@@ -181,7 +182,7 @@ export class ConfirmModal extends Modal {
 									else if (rawKey === '__accentColor') displayName = 'Accent color';
 									else if (FONT_DISPLAY_NAMES[rawKey]) displayName = FONT_DISPLAY_NAMES[rawKey];
 									else if (setting && setting.title) {
-										displayName = setting.title;
+										displayName = getTitle(setting);
 									}
 								}
 
@@ -196,7 +197,7 @@ export class ConfirmModal extends Modal {
 												return opt === val;
 											});
 											if (option && typeof option === 'object' && 'label' in option && option.label !== undefined) {
-												return option.label;
+												return getOptionLabel(option);
 											}
 										}
 									}
@@ -229,12 +230,12 @@ export class ConfirmModal extends Modal {
 											plugins?: Record<string, StyleManagerPlugin>;
 										};
 									};
-									const p = this.plugin || appWithPlugins.plugins?.plugins?.['obsidian-style-manager'];
+									const p = this.plugin || appWithPlugins.plugins?.plugins?.['style-manager-enhanced'];
 									if (p && p.settingsList) {
 										for (const section of p.settingsList) {
 											const st = section.settings?.find((st) => st.id === settingId);
 											if (st && st.title) {
-												return st.title;
+												return getTitle(st);
 											}
 										}
 									}

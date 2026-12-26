@@ -2,6 +2,7 @@ import esbuild from "esbuild";
 import process from "process";
 import { builtinModules as builtins } from "module";
 import fs from "fs";
+import { translatePlugin } from "./scripts/i18n/esbuild-plugin.mjs";
 
 const banner =
 `/*
@@ -16,7 +17,7 @@ const context = await esbuild.context({
 	banner: {
 		js: banner,
 	},
-	entryPoints: ["src/main.ts"],
+	entryPoints: { main: "src/enhanced/main.ts" },
 	bundle: true,
 	external: [
 		"obsidian",
@@ -24,12 +25,14 @@ const context = await esbuild.context({
 		...builtins],
 	format: "cjs",
 	target: "es2018",
+	charset: "utf8",
 	logLevel: "info",
 	sourcemap: prod ? false : "inline",
 	treeShaking: true,
-	outfile: "main.js",
+	outdir: ".",
 	minify: prod,
 	plugins: [
+		translatePlugin,
 		{
 			name: 'rename-css',
 			setup(build) {

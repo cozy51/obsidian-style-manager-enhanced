@@ -4,6 +4,7 @@ import {
 	isFontKey,
 } from '../constants';
 import { StatsServiceOptions } from '../types';
+import { getSectionName } from '../utils/CommonUtils';
 
 /**
  * Service for calculating setting statistics and section metadata.
@@ -140,9 +141,11 @@ export class StatsService {
 									? 'Snippets'
 									: s.id === FONTS_SECTION_ID
 										? 'Fonts'
-										: this.options
-											.getSettingsList?.()
-											.find((active) => active.id === s.id)?.name ||
+										: getSectionName(
+											this.options
+												.getSettingsList?.()
+												.find((active) => active.id === s.id)
+										) ||
 										this.options.styleSheetManager?.getSectionName(s.id) ||
 										s.id,
 				isActive: s.isActive,

@@ -1,0 +1,30 @@
+import type { Catalog } from '../types';
+
+/** コマンド名。コマンドIDはオリジナルのまま変更しない。 */
+export const commands: Catalog = {
+	'View active schedules': '有効なスケジュールを表示',
+	'Set schedule for a preset': 'プリセットのスケジュールを設定',
+	'Save current styles as preset': '現在のスタイルをプリセットとして保存',
+	'Apply preset to shared locker': 'プリセットを共有設定に適用',
+	'Apply preset to this device (isolate)': 'プリセットをこの端末に適用（端末専用設定）',
+	'Apply preset to other device (isolate)': 'プリセットをほかの端末に適用（端末専用設定）',
+	'Reset current styles': '現在のスタイルをリセット',
+	'Toggle isolate mode': '分離モードを切り替え',
+	'Copy current accent color': '現在のアクセントカラーをコピー',
+	'Color contrast checker': '色のコントラストチェッカー',
+	'Obsidian tech stack versions': 'Obsidianの内部バージョン情報',
+	'Toggle garbled text': '文字の伏せ字表示を切り替え',
+	'Toggle CSS box outlines for debugging': 'CSSボックスの枠線表示を切り替え（デバッグ用）',
+	'Change CSS box outline color': 'CSSボックスの枠線の色を変更',
+	'Toggle devtools': '開発者ツールの表示を切り替え',
+	'Freeze Obsidian': 'Obsidianを一時停止',
+	'Change freeze Obsidian delay': 'Obsidianを一時停止するまでの時間を変更',
+	'Toggle mobile emulation': 'モバイル表示のエミュレーションを切り替え',
+	'Show test notice': 'テスト用の通知を表示',
+	'Lorem ipsum generator': 'ダミーテキスト（Lorem ipsum）の生成',
+	'Show readme': '使い方（README）を表示',
+	'Import preset': 'プリセットをインポート',
+	'Toggle snippet': 'スニペットの有効・無効を切り替え',
+	'Show panel': 'パネルを表示',
+	'Toggle {0}': '「{0}」を切り替え',
+};

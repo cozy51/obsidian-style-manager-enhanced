@@ -84,7 +84,7 @@ export class ClassToggleField extends AbstractSettingComponent {
 				);
 				this.updateModifiedClass();
 			});
-			b.setTooltip(resetTooltip);
+			b.setTooltip(resetTooltip());
 		});
 
 		this.settingEl.settingEl.dataset.id = this.setting.id;

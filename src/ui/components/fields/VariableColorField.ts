@@ -158,7 +158,7 @@ export class VariableColorField extends AbstractSettingComponent {
 
 			this.updateModifiedClass();
 		});
-		resetButton.setTooltip(resetTooltip);
+		resetButton.setTooltip(resetTooltip());
 
 		this.settingEl.settingEl.dataset.id = this.setting.id;
 		this.updateModifiedClass();

@@ -3,7 +3,11 @@ import { Component } from 'obsidian';
 
 import { SettingsService } from '../../../application/SettingsService';
 import { CSSSetting } from '../../../types';
-import { getDescription, getTitle } from '../../../utils/CommonUtils';
+import {
+	getDescription,
+	getTitle,
+	withOriginal,
+} from '../../../utils/CommonUtils';
 
 export abstract class AbstractSettingComponent extends Component {
 	parent: AbstractSettingComponent | HTMLElement;
@@ -33,8 +37,12 @@ export abstract class AbstractSettingComponent extends Component {
 		this.settingsService = settingsService;
 		this.isView = isView;
 
-		this.preparedTitle = fuzzysort.prepare(getTitle(setting));
-		this.preparedDescription = fuzzysort.prepare(getDescription(setting) || '');
+		this.preparedTitle = fuzzysort.prepare(
+			withOriginal(getTitle(setting), setting.title)
+		);
+		this.preparedDescription = fuzzysort.prepare(
+			withOriginal(getDescription(setting) || '', setting.description)
+		);
 		this.preparedSection = fuzzysort.prepare(sectionName);
 	}
 
@@ -90,7 +98,9 @@ export abstract class AbstractSettingComponent extends Component {
 			if (!searchHeading) {
 				return true;
 			}
-			return getTitle(this.setting).toLowerCase().includes(searchHeading);
+			return withOriginal(getTitle(this.setting), this.setting.title)
+				.toLowerCase()
+				.includes(searchHeading);
 		}
 		if (str.startsWith('@title ') || str === '@title') {
 			const searchTitle = str.startsWith('@title ')
@@ -99,7 +109,9 @@ export abstract class AbstractSettingComponent extends Component {
 			if (!searchTitle) {
 				return true;
 			}
-			return (getTitle(this.setting) ?? '').toLowerCase().includes(searchTitle);
+			return withOriginal(getTitle(this.setting) ?? '', this.setting.title)
+				.toLowerCase()
+				.includes(searchTitle);
 		}
 		if (str.startsWith('@type ')) {
 			const searchType = str.substring(6).trim().toLowerCase();
