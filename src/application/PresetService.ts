@@ -12,7 +12,7 @@ import StyleManagerPlugin from '../main';
 import { PrefixMetadata, Preset } from '../types';
 
 import { ConfirmModal } from '../ui/modals/ConfirmModal';
-import { getFormattedTimestamp } from '../utils/CommonUtils';
+import { getFormattedTimestamp, getSectionName } from '../utils/CommonUtils';
 import { Logger } from '../utils/Logger';
 
 export class PresetService {
@@ -681,7 +681,7 @@ export class PresetService {
 		for (const setting of this.plugin.settingsList) {
 			categories.set(setting.id, {
 				id: setting.id,
-				name: setting.name,
+				name: getSectionName(setting),
 				count: 0,
 				isActive: true,
 			});

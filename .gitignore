@@ -1,9 +1,7 @@
 # Dependencies
 node_modules/
 
-# Build Artifacts
-main.js
-styles.css
+# Build Artifacts (main.js and styles.css are committed for manual installs)
 *.js.map
 *.css.map
 

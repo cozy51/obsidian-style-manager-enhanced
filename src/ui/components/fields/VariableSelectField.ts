@@ -21,7 +21,7 @@
 import { DropdownComponent, Setting } from 'obsidian';
 
 import { SelectOption, VariableSelect, resetTooltip } from '../../../types';
-import { getDescription, getTitle } from '../../../utils/CommonUtils';
+import { getDescription, getOptionLabel, getTitle } from '../../../utils/CommonUtils';
 import { createDescription } from '../../../utils/UIUtils';
 import { AbstractSettingComponent } from '../base/AbstractSettingComponent';
 
@@ -54,7 +54,7 @@ export class VariableSelectField extends AbstractSettingComponent {
 				if (typeof o === 'string') {
 					dropdown.addOption(o, o);
 				} else {
-					dropdown.addOption(o.value, o.label);
+					dropdown.addOption(o.value, getOptionLabel(o));
 				}
 			}
 
@@ -97,7 +97,7 @@ export class VariableSelectField extends AbstractSettingComponent {
 				);
 				this.updateModifiedClass();
 			});
-			b.setTooltip(resetTooltip);
+			b.setTooltip(resetTooltip());
 		});
 
 		this.settingEl.settingEl.dataset.id = this.setting.id;
@@ -134,7 +134,7 @@ export class VariableSelectField extends AbstractSettingComponent {
 			if (typeof defaultOption === 'string') {
 				return defaultOption;
 			}
-			return defaultOption.label;
+			return getOptionLabel(defaultOption);
 		}
 
 		return undefined;

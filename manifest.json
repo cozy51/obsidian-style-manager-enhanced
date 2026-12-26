@@ -1,11 +1,11 @@
 {
-	"id": "style-manager",
-	"name": "Style Manager",
-	"version": "0.6.0",
+	"id": "style-manager-enhanced",
+	"name": "Style Manager Enhanced",
+	"version": "1.0.0",
 	"minAppVersion": "1.10.0",
-	"description": "Provides advanced controls for managing themes, CSS snippets, and style settings. Transforms them into adjustable controls, enabling you to save, export or switch between configurations as presets.",
-	"author": "emarpiee",
-	"authorUrl": "https://github.com/emarpiee",
+	"description": "Manage themes, CSS snippets and style settings, and switch between presets. A fork of Style Manager with a Japanese interface.",
+	"author": "cozy51 (original by emarpiee)",
+	"authorUrl": "https://github.com/cozy51",
 	"isDesktopOnly": false,
 	"fundingUrl": {
 		"Ko-fi": "https://ko-fi.com/emarpiee",

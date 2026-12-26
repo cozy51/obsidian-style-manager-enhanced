@@ -1,7 +1,7 @@
 import { Component, MarkdownRenderer, setIcon, setTooltip } from 'obsidian';
 
 import StyleManagerPlugin from '../../main';
-import { README_CONTENT } from '../views/ReadmeContent';
+import { getReadme } from '../../enhanced/readme';
 
 interface RenderOptions {
 	plugin?: StyleManagerPlugin;
@@ -46,7 +46,7 @@ export class ReadmeComponent {
 		if (app) {
 			await MarkdownRenderer.render(
 				app,
-				README_CONTENT,
+				getReadme(),
 				renderEl,
 				app.workspace.getActiveFile()?.path || '',
 				component || plugin || new Component()

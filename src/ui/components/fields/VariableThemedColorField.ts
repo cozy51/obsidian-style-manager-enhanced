@@ -205,7 +205,7 @@ export class VariableThemedColorField extends AbstractSettingComponent {
 
 			this.updateModifiedClass();
 		});
-		themeLightReset.setTooltip(resetTooltip);
+		themeLightReset.setTooltip(resetTooltip());
 	}
 
 	private createColorPickerDark(
@@ -267,7 +267,7 @@ export class VariableThemedColorField extends AbstractSettingComponent {
 
 			this.updateModifiedClass();
 		});
-		themeDarkReset.setTooltip(resetTooltip);
+		themeDarkReset.setTooltip(resetTooltip());
 	}
 
 	private onColorChange(

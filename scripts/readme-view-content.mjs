@@ -1,9 +1,11 @@
 import fs from 'fs';
 import path from 'path';
 
-const README_PATH = 'README.md';
+const README_PATH = 'docs/upstream/README.md';
 const OUTPUT_PATH = 'README.view.md';
 const CONTENT_TS_PATH = 'src/ui/views/ReadmeContent.ts';
+const JA_README_PATH = 'README.md';
+const JA_CONTENT_TS_PATH = 'src/enhanced/ReadmeJaContent.ts';
 
 function escapeTemplateLiteral(str) {
 	// Escape backslashes, backticks and dollar signs for TS template literals
@@ -33,6 +35,20 @@ try {
 	const tsContent = `export const README_CONTENT = \`${escapedContent}\`;\n`;
 	fs.writeFileSync(CONTENT_TS_PATH, tsContent);
 	// console.log(`Successfully updated ${CONTENT_TS_PATH}`);
+
+	// The Japanese guide starts below the language links, which only work on GitHub
+	const jaContent = fs
+		.readFileSync(JA_README_PATH, 'utf8')
+		.replace(/^日本語 \| .*\n\n/m, '')
+		.replace(/\n## 開発\n[\s\S]*?(?=\n## )/, '')
+		.replace(
+			/\]\((?!https?:|#)([^)]+)\)/g,
+			'](https://github.com/cozy51/obsidian-style-manager-enhanced/blob/main/$1)'
+		);
+	fs.writeFileSync(
+		JA_CONTENT_TS_PATH,
+		`export const README_JA_CONTENT = \`${escapeTemplateLiteral(jaContent)}\`;\n`
+	);
 
 	// Delete the temporary view file after success
 	fs.unlinkSync(OUTPUT_PATH);

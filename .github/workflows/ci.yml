@@ -28,6 +28,9 @@ jobs:
       - name: Run ESLint
         run: npm run lint
 
+      - name: Check translations
+        run: npm run check:i18n
+
   typecheck:
     name: Typecheck
     runs-on: ubuntu-latest
@@ -84,3 +87,7 @@ jobs:
 
       - name: Check bundle outputs exist
         run: test -s main.js && test -s styles.css && test -s manifest.json
+
+      # main.js, styles.css and the in-app readme are committed.
+      - name: Check committed build is up to date
+        run: git diff --exit-code --stat

@@ -3,3 +3,4 @@ export const Platform = { isLinux: false };
 export class AbstractInputSuggest {}
 export class Modal {}
 export const getLanguage = (): string => 'en';
+export const normalizePath = (path: string): string => path;

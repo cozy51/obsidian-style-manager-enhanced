@@ -75,7 +75,7 @@ export default tseslint.config(
     // StyleManagerSettingTab generates settings dynamically from parsed CSS
     // theme stylesheets at runtime — the declarative getSettingDefinitions()
     // API cannot cover this use case.
-    files: ['src/ui/StyleManagerSettingTab.ts'],
+    files: ['src/ui/StyleManagerSettingTab.ts', 'src/enhanced/paused-tab.ts'],
     rules: {
       'obsidianmd/settings-tab/prefer-setting-definitions': 'off',
     },

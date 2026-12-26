@@ -184,4 +184,4 @@ export type CSSSetting =
 	| ColorGradient;
 
 /** Tooltip text shown on the 'Restore default' reset button for setting components. */
-export const resetTooltip = 'Restore default';
+export const resetTooltip = (): string => 'Restore default';

@@ -1,7 +1,7 @@
 {
-	"name": "style-manager",
-	"version": "0.6.0",
-	"description": "Provides advanced controls for managing themes, CSS snippets, and style settings. Transforms them into adjustable controls, enabling you to save, export or switch between configurations as presets.",
+	"name": "style-manager-enhanced",
+	"version": "1.0.0",
+	"description": "A fork of Style Manager for Obsidian with a Japanese interface.",
 	"main": "main.js",
 	"scripts": {
 		"typecheck": "tsc --noemit",
@@ -12,6 +12,7 @@
 		"prettier": "prettier --write \"./src/**/*.{ts,tsx}\"",
 		"clean": "npm run prettier && npm run lint:fix",
 		"health": "npm run lint && npm run typecheck",
+		"check:i18n": "node scripts/i18n/check.mjs",
 		"bump": "node version-bump.mjs",
 		"release": "node release.mjs",
 		"release:patch": "node release.mjs --preflight && npm run build && npm run health && npm version patch && npm run bump && npm run release",

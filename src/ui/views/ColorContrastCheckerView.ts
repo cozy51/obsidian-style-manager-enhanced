@@ -2,7 +2,7 @@ import { ItemView, WorkspaceLeaf } from 'obsidian';
 
 import { ColorContrastChecker } from '../components/ColorContrastChecker';
 
-export const colorContrastViewType = 'style-manager-color-contrast-view';
+export const colorContrastViewType = 'style-manager-enhanced-color-contrast-view';
 
 export class ColorContrastCheckerView extends ItemView {
 	private checker: ColorContrastChecker;

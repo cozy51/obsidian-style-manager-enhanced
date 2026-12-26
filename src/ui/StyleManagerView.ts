@@ -4,7 +4,7 @@ import StyleManagerPlugin from '../main';
 import { ParseLogList, ParsedCSSSettings } from '../types';
 import { StyleManagerLayoutRenderer } from './StyleManagerLayoutRenderer';
 
-export const viewType = 'style-manager-view';
+export const viewType = 'style-manager-enhanced-view';
 
 export class StyleManagerView extends ItemView {
 	settingsMarkup: StyleManagerLayoutRenderer | null;

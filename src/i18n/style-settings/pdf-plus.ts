@@ -1,0 +1,33 @@
+import type { Catalog } from '../types';
+
+/** PDF++の @settings。 */
+export const pdfPlus: Catalog = {
+	'PDF++': 'PDF++',
+	'Highlights': 'ハイライト',
+	'Highlight opacity': 'ハイライトの不透明度',
+	'Highlight padding (top & bottom)': 'ハイライトの余白（上下）',
+	'Highlight padding (left & right)': 'ハイライトの余白（左右）',
+	'Boldness of highlights (em)': 'ハイライトの広がりの大きさです（em単位）。',
+	'Highlight edge roundness': 'ハイライトの角の丸み',
+	'Radius of the highlight edge (em). 0 for sharp edges and 0.5 for rounded edges.': 'ハイライトの角の半径です（em単位）。0で直角、0.5で丸い角になります。',
+	'Rectanglular selection': '矩形選択',
+	'Rectangle highlight opacity': '矩形ハイライトの不透明度',
+	'Rectangle highlight border width (px)': '矩形ハイライトの枠線の太さ（px）',
+	'Hover popovers': 'ホバー時のポップアップ',
+	'Backlink popovers': 'バックリンクのポップアップ',
+	'Styles for popovers displayed when hovering over backlinked highlights or rectangular selections in PDF viewer': 'PDFビューアーで、バックリンクのあるハイライトや矩形選択にマウスを重ねたときに表示されるポップアップの設定です。',
+	'Backlink popover width (px)': 'バックリンクのポップアップの幅（px）',
+	'Backlink popover height (px)': 'バックリンクのポップアップの高さ（px）',
+	'PDF internal link popovers': 'PDF内リンクのポップアップ',
+	'Styles for popovers displayed when hovering over internal links, outline items or thumbnails in PDF viewer': 'PDFビューアーで、PDF内のリンク、目次の項目、サムネイルにマウスを重ねたときに表示されるポップアップの設定です。',
+	'PDF internal link popover width (px)': 'PDF内リンクのポップアップの幅（px）',
+	'PDF internal link popover height (px)': 'PDF内リンクのポップアップの高さ（px）',
+	'PDF toolbars': 'PDFのツールバー',
+	'Hide toolbar in PDF embeds with a page specified': 'ページを指定したPDF埋め込みでツールバーを隠す',
+	'Hide PDF toolbar in Hover Editor': 'Hover EditorでPDFのツールバーを隠す',
+	'PDF sidebars': 'PDFのサイドバー',
+	'Sidebar width (px)': 'サイドバーの幅（px）',
+	'Vim keybindings': 'Vimキー操作',
+	'Hint mode': 'ヒントモード',
+	'Inverted color scheme': '配色を反転',
+};

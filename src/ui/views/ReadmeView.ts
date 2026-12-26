@@ -2,7 +2,7 @@ import { ItemView, WorkspaceLeaf } from 'obsidian';
 
 import { ReadmeComponent } from '../components/ReadmeComponent';
 
-export const readmeViewType = 'style-manager-readme-view';
+export const readmeViewType = 'style-manager-enhanced-readme-view';
 
 export class ReadmeView extends ItemView {
 	private component: ReadmeComponent;

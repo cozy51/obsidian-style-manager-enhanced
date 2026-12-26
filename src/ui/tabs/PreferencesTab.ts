@@ -16,6 +16,7 @@ import {
 	NotificationKeys,
 	PreferencesKeys,
 } from '../../constants';
+import { renderEnhancedSettings } from '../../enhanced/preferences';
 import StyleManagerPlugin from '../../main';
 import { getFormattedTimestamp } from '../../utils/CommonUtils';
 import { Logger } from '../../utils/Logger';
@@ -47,6 +48,7 @@ export class PreferencesTab {
 				);
 			});
 
+		renderEnhancedSettings(this.containerEl, this.plugin);
 		this.renderUISettings();
 		this.renderConfirmations();
 		this.renderBackupSettings();
@@ -63,7 +65,7 @@ export class PreferencesTab {
 			cls: 'style-manager-logo-version',
 		});
 		versionEl.setText(
-			`Obsidian Style Manager v${this.plugin.manifest.version}`
+			`${this.plugin.manifest.name} v${this.plugin.manifest.version}`
 		);
 
 		const linksContainer = infoContainer.createDiv({
@@ -84,7 +86,7 @@ export class PreferencesTab {
 		createFooterLink(
 			linksContainer,
 			'GitHub',
-			'https://github.com/emarpiee/obsidian-style-manager'
+			'https://github.com/cozy51/obsidian-style-manager-enhanced'
 		);
 
 		linksContainer.createSpan({
@@ -94,7 +96,7 @@ export class PreferencesTab {
 		createFooterLink(
 			linksContainer,
 			'Documentation',
-			'https://github.com/emarpiee/obsidian-style-manager#readme'
+			'https://github.com/cozy51/obsidian-style-manager-enhanced#readme'
 		);
 
 		linksContainer.createSpan({
@@ -104,7 +106,7 @@ export class PreferencesTab {
 		createFooterLink(
 			linksContainer,
 			'Report a Bug',
-			'https://github.com/emarpiee/obsidian-style-manager/issues'
+			'https://github.com/cozy51/obsidian-style-manager-enhanced/issues'
 		);
 
 		linksContainer.createSpan({

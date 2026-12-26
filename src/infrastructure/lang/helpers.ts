@@ -26,7 +26,12 @@ import { uk } from './locale/uk';
 import { zh } from './locale/zh';
 import { zhTw } from './locale/zhTw';
 
-export const lang: string = getLanguage();
+export let lang: string = getLanguage();
+
+/** Changes the display language at runtime. */
+export function setLang(language: string): void {
+	lang = language;
+}
 
 const localeMap: { [k: string]: Partial<typeof en> } = {
 	ar,
@@ -55,9 +60,8 @@ const localeMap: { [k: string]: Partial<typeof en> } = {
 	zh,
 };
 
-const locale = localeMap[lang] ?? localeMap['en'];
-
 export function t(str: keyof typeof en): string {
+	const locale = localeMap[lang] ?? localeMap['en'];
 	if (!locale) {
 		Logger.warn(
 			'Style Manager | Locale not found, falling back to English:',

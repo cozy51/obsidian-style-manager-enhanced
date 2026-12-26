@@ -2,7 +2,7 @@ import { ItemView, WorkspaceLeaf } from 'obsidian';
 
 import { LoremIpsumGenerator } from '../components/LoremIpsumGenerator';
 
-export const loremIpsumViewType = 'style-manager-lorem-ipsum-view';
+export const loremIpsumViewType = 'style-manager-enhanced-lorem-ipsum-view';
 
 export class LoremIpsumView extends ItemView {
 	private generator: LoremIpsumGenerator;
