@@ -4,6 +4,11 @@ on:
   push:
     tags:
       - "*"
+  # Run from main to release the version in manifest.json; creates the tag.
+  workflow_dispatch:
+
+concurrency:
+  group: release
 
 jobs:
   build:
@@ -26,31 +31,37 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
-      - name: Verify tag matches manifest version
+      - name: Check version
+        id: version
         run: |
-          tag="${GITHUB_REF#refs/tags/}"
-          manifest_version="$(node -p "require('./manifest.json').version")"
-          if [ "$tag" != "$manifest_version" ]; then
-            echo "::error::Tag '$tag' does not match manifest.json version '$manifest_version'"
+          version="$(node -p "require('./manifest.json').version")"
+          if [ "$GITHUB_EVENT_NAME" = "workflow_dispatch" ]; then
+            if [ "$GITHUB_REF" != "refs/heads/main" ]; then
+              echo "::error::Run this workflow from main"
+              exit 1
+            fi
+            if [ -n "$(git ls-remote origin "refs/tags/$version")" ]; then
+              echo "::error::Tag '$version' already exists. Bump the version first"
+              exit 1
+            fi
+          elif [ "$GITHUB_REF_NAME" != "$version" ]; then
+            echo "::error::Tag '$GITHUB_REF_NAME' does not match manifest.json version '$version'"
             exit 1
           fi
+
+          # Release notes: the CHANGELOG.md section of this version.
+          awk -v v="$version" '/^## /{on=($2==v); next} on' CHANGELOG.md > "$RUNNER_TEMP/notes.md"
+          if ! grep -q '[^[:space:]]' "$RUNNER_TEMP/notes.md"; then
+            echo "::error::CHANGELOG.md has no entry for $version"
+            exit 1
+          fi
+          echo "version=$version" >> "$GITHUB_OUTPUT"
 
       - name: Lint and typecheck
         run: npm run health && npm run check:i18n && npm test
 
       - name: Build plugin
         run: npm run build
-
-      - name: Create release
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: |
-          tag="${GITHUB_REF#refs/tags/}"
-
-          gh release create "$tag" \
-            --title="$tag" \
-            --draft \
-            main.js manifest.json styles.css
 
       - name: Generate artifact attestation
         uses: actions/attest-build-provenance@v4
@@ -59,3 +70,15 @@ jobs:
             main.js
             manifest.json
             styles.css
+
+      # Published, not a draft: BRAT cannot see draft releases.
+      - name: Publish release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ steps.version.outputs.version }}
+        run: |
+          gh release create "$VERSION" \
+            --target "$GITHUB_SHA" \
+            --title "$VERSION" \
+            --notes-file "$RUNNER_TEMP/notes.md" \
+            main.js manifest.json styles.css
