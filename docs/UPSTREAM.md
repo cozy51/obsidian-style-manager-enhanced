@@ -99,11 +99,15 @@ node scripts/i18n/check.mjs path/to/theme.css
 ## リリース手順
 
 1. `manifest.json`、`package.json`、`package-lock.json`、`versions.json`、`CHANGELOG.md` のバージョンを更新します。`main.js` と `styles.css` もリポジトリに含めているので、`npm run build` で作り直してコミットし、`main` に取り込みます。
-2. バージョンと同じ名前のタグを付けて送信します。`v` は付けません。
+2. GitHubの **Actions → Release Obsidian plugin → Run workflow** を、`main` を選んで実行します。`manifest.json` のバージョンと同じ名前のタグが作られます。
+
+   タグを自分で送信しても、同じようにリリースできます。`v` は付けません。
 
    ```bash
    git tag 1.0.0
    git push origin 1.0.0
    ```
 
-3. GitHub Actionsが `main.js`、`manifest.json`、`styles.css` を付けた下書きリリースを作ります。内容を確認して公開します。
+3. 検査とビルドに通ると、`main.js`、`manifest.json`、`styles.css` を付けたリリースがすぐに公開されます。説明文には `CHANGELOG.md` の該当バージョンの内容が入ります。
+
+BRATは公開済みのリリースだけを見て、バージョンが上がったときに更新します。下書きのリリースは取得できません。変更を配布するときは、必ずバージョンを上げてください。
